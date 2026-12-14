@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saison 2027 : quel personnage de série es-tu ?</title>
+<style>
+  :root { --bg:#14112B; --bg2:#241C4A; --ink:#FFF8EE; --muted:#B9B2D9; --hot:#FF5E7A; --sun:#FFD166; --mint:#4FE3C1; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body {
+    min-height:100vh; color:var(--ink);
+    font-family: "Trebuchet MS", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #3B2A7A 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, #5A1E4F 0%, transparent 55%), var(--bg);
+  }
+  .wrap { max-width:560px; margin:0 auto; padding:22px 16px 40px; }
+  .screen { animation: in .45s ease both; }
+  @keyframes in { from { opacity:0; transform: translateY(14px) scale(.98);} to { opacity:1; transform:none; } }
+
+  /* Intro */
+  .tv { position:relative; border-radius:28px; padding:28px 22px 24px; background:linear-gradient(160deg,#2C2260,#1A1538);
+        box-shadow: 0 0 0 4px #0B0920, 0 0 0 8px #3D3280, 0 20px 50px rgba(0,0,0,.45); overflow:hidden; }
+  .tv::after { content:""; position:absolute; inset:0; pointer-events:none;
+        background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 2px, transparent 2px 4px); }
+  .onair { display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:12px; letter-spacing:.18em;
+        color:var(--hot); border:2px solid var(--hot); border-radius:999px; padding:5px 12px; }
+  .onair i { width:9px; height:9px; border-radius:50%; background:var(--hot); animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  h1 { font-size:34px; line-height:1.08; margin:18px 0 12px; letter-spacing:-.01em; }
+  h1 em { font-style:normal; color:var(--sun); }
+  .lead { font-size:17px; line-height:1.5; color:var(--muted); margin:0 0 18px; }
+  .cast { display:flex; justify-content:space-between; margin:20px 0 6px; }
+  .cast span { width:56px; height:56px; display:grid; place-items:center; font-size:28px; border-radius:18px;
+        background:rgba(255,255,255,.08); animation: bob 2.4s ease-in-out infinite; }
+  .cast span:nth-child(2){animation-delay:.2s}.cast span:nth-child(3){animation-delay:.4s}
+  .cast span:nth-child(4){animation-delay:.6s}.cast span:nth-child(5){animation-delay:.8s}
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+  .meta { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 4px; }
+  .pill { font-size:13px; font-weight:700; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.1); color:var(--ink); }
+  .go { display:block; width:100%; margin-top:20px; border:0; border-radius:18px; padding:18px; font:inherit; font-size:19px; font-weight:800;
+        color:#1B1238; background:linear-gradient(90deg,var(--sun),#FF9F6E); cursor:pointer; box-shadow:0 8px 0 #B5652F; transition: transform .1s, box-shadow .1s; }
+  .go:active { transform: translateY(6px); box-shadow:0 2px 0 #B5652F; }
+
+  /* Question */
+  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .ep { font-weight:800; font-size:13px; letter-spacing:.14em; color:var(--mint); text-transform:uppercase; }
+  .back { background:none; border:0; color:var(--muted); font:inherit; font-size:14px; cursor:pointer; padding:6px; }
+  .dots { display:flex; gap:6px; margin-bottom:18px; }
+  .dots b { flex:1; height:6px; border-radius:6px; background:rgba(255,255,255,.15); transition: background .3s; }
+  .dots b.on { background:var(--mint); }
+  .eptitle { font-size:15px; color:var(--sun); font-weight:800; margin:0 0 6px; }
+  h2 { font-size:23px; line-height:1.3; margin:0 0 18px; }
+  .opt { display:flex; align-items:center; gap:14px; width:100%; margin:10px 0; padding:14px 16px; text-align:left;
+        font:inherit; font-size:16px; line-height:1.38; color:var(--ink); cursor:pointer;
+        background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.12); border-radius:18px;
+        transition: transform .15s, background .15s, border-color .15s; }
+  .opt:hover, .opt:focus-visible { background:rgba(255,255,255,.13); border-color:var(--mint); outline:none; transform: translateX(3px); }
+  .opt .e { flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:rgba(255,255,255,.1); }
+  .opt.picked { background:var(--mint); color:#10202B; border-color:var(--mint); transform: scale(1.02); }
+  .toast { text-align:center; min-height:24px; margin-top:12px; color:var(--sun); font-weight:800; opacity:0; transition: opacity .2s; }
+  .toast.show { opacity:1; }
+
+  /* Résultat */
+  .card { border-radius:28px; overflow:hidden; background:#FFF8EE; color:#1B1238; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+  .head { padding:24px 22px 26px; color:#fff; position:relative; }
+  .head small { font-weight:800; letter-spacing:.18em; font-size:12px; opacity:.9; }
+  .big { font-size:76px; line-height:1; margin:14px 0 6px; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both .15s; }
+  @keyframes pop { from { transform: scale(.2) rotate(-25deg); opacity:0; } to { transform:none; opacity:1; } }
+  .head h3 { font-size:32px; margin:0; line-height:1.1; }
+  .head p { margin:8px 0 0; font-size:16px; opacity:.95; font-style:italic; }
+  .body { padding:20px 22px 24px; }
+  .body p { font-size:17px; line-height:1.5; margin:0 0 16px; }
+  .postit { background:#FFE58A; border-radius:6px 18px 18px 18px; padding:16px 18px; transform: rotate(-1.2deg);
+        box-shadow: 0 6px 14px rgba(0,0,0,.12); font-size:16px; line-height:1.45; margin:6px 0 22px; }
+  .postit b { display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px; }
+  .bars h4 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 10px; color:#5B4F86; }
+  .row { display:grid; grid-template-columns: 26px 1fr 42px; align-items:center; gap:8px; margin:7px 0; font-size:14px; font-weight:700; }
+  .track { height:12px; border-radius:12px; background:#ECE4D6; overflow:hidden; }
+  .track i { display:block; height:100%; width:0; border-radius:12px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .pct { text-align:right; color:#5B4F86; }
+  .twin { font-size:15px; color:#5B4F86; margin:14px 0 0; }
+  .marcel { margin:18px 0 0; padding:14px 16px; border-radius:16px; background:#F0EAFF; font-size:15px; line-height:1.45; }
+  .again { display:block; width:100%; margin-top:16px; border:2px solid #1B1238; border-radius:16px; background:none; padding:14px; font:inherit; font-weight:800; font-size:16px; color:#1B1238; cursor:pointer; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:22px; }
+  .confetti { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .confetti i { position:absolute; top:-20px; width:9px; height:14px; border-radius:2px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="intro" class="screen">
+    <div class="tv">
+      <span class="onair"><i></i>SAISON 2027 · ÉPISODE PILOTE</span>
+      <h1>Quel personnage de série es-tu <em>au boulot</em> ?</h1>
+      <p class="lead">Tout droit sorties de la CCAS, six situations t'attendent : un car de colons en retard, un bénéficiaire perdu à l'accueil, 47 mails un lundi matin… Réponds comme tu le ferais vraiment (pas comme il faudrait). Le scénariste s'occupe du reste.</p>
+      <div class="cast" aria-hidden="true"><span>🕵️</span><span>⚔️</span><span>🧛</span><span>🎩</span><span>🧠</span></div>
+      <div class="meta"><span class="pill">⏱ 3 minutes</span><span class="pill">🎬 6 épisodes</span><span class="pill">🔒 Rien n'est enregistré</span></div>
+      <button class="go" id="start">▶ Lancer l'épisode 1</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen" hidden>
+    <div class="top"><span class="ep" id="ep"></span><button class="back" id="back">← Retour</button></div>
+    <div class="dots" id="dots"></div>
+    <p class="eptitle" id="eptitle"></p>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div class="card">
+      <div class="head" id="head">
+        <small>TON VERDICT</small>
+        <div class="big" id="rEmoji"></div>
+        <h3 id="rName"></h3>
+        <p id="rTag"></p>
+      </div>
+      <div class="body">
+        <p id="rText"></p>
+        <div class="postit"><b>Ton astuce pour 2027</b><span id="rTip"></span></div>
+        <div class="bars"><h4>Ton casting 2027</h4><div id="bars"></div></div>
+        <p class="twin" id="rTwin" hidden></p>
+        <div class="marcel">📣 <b>Dernière scène :</b> retourne sur Marcel et dis-nous quel personnage tu es dans le sondage. Bientôt, on te révèle qui domine à la CCAS !</div>
+        <button class="again" id="again">🔁 Revoir la saison</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Marcel · Département Formation &amp; Ingénierie Pédagogique · CCAS</p>
+</main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+const P = {
+  columbo:  { e:"🕵️", name:"Columbo", tag:"« Juste une dernière petite chose… »", c:"linear-gradient(135deg,#8A6A3B,#C9A46A)", bar:"#B88A4A",
+    text:"Tu as l'air de ne pas y toucher, mais tu écoutes tout. Et au moment où tout le monde range ses affaires, c'est toi qui poses la question qui fait avancer.",
+    tip:"garde ta dernière petite question pour la fin des échanges. C'est souvent là que la vraie demande arrive." },
+  perceval: { e:"⚔️", name:"Perceval", tag:"Pas tout suivi, mais à fond.", c:"linear-gradient(135deg,#1F4FD1,#5A8BFF)", bar:"#3B6CF0",
+    text:"Tu fonces, toujours de bonne humeur, et ton énergie entraîne toute l'équipe… même quand tu n'as pas complètement compris où on allait.",
+    tip:"avant de foncer, redis la consigne avec tes mots. Tu gagneras du temps (et quelques allers-retours)." },
+  buffy:    { e:"🧛", name:"Buffy", tag:"On ne gagne jamais seule.", c:"linear-gradient(135deg,#5B1A8F,#C2307A)", bar:"#A12C86",
+    text:"Pour toi, rien ne vaut une bonne bande. Tu sais qui fait quoi, tu embarques tout le monde, et ensemble vous venez à bout de n'importe quelle apocalypse.",
+    tip:"pense aussi à demander de l'aide pour toi. Même l'Élue a besoin de sa bande." },
+  daphne:   { e:"🎩", name:"Daphné Bridgerton", tag:"Un carnet de bal parfaitement tenu.", c:"linear-gradient(135deg,#7A6BD8,#E78BC4)", bar:"#B07AD6",
+    text:"Priorités, horaires, plan B : avec toi, tout est prévu, et la saison se déroule sans faux pas. Tes collègues savent qu'ils peuvent compter sur toi.",
+    tip:"garde quelques cases libres. Les plus belles danses sont parfois celles qu'on n'avait pas prévues." },
+  morgane:  { e:"🧠", name:"Morgane (HPI)", tag:"160 de QI, zéro filtre.", c:"linear-gradient(135deg,#E2398A,#FFB13B)", bar:"#F06A5E",
+    text:"Tu vois ce que les autres ne voient plus, tu relies des détails que personne n'avait remarqués et tu trouves des raccourcis improbables.",
+    tip:"partage tes idées, même hors de ton périmètre. Un regard différent peut tout changer." }
+};
+const Q = [
+  { t:"Le car qui n'arrivait pas",
+    q:"Juillet, centre de vacances : le car des colons a deux heures de retard, et tout le planning de l'après-midi tombe à l'eau. Ta réaction ?",
+    o:[["buffy","Tu réunis toute l'équipe : on va s'en sortir ensemble"],
+       ["columbo","Tu poses LA question qui débloque tout : « Qui a les clés du gymnase ? »"],
+       ["daphne","Tu refais le planning en deux minutes, priorités d'abord"],
+       ["morgane","Tu as déjà une idée d'activité que personne n'avait imaginée"],
+       ["perceval","Tu n'as pas tout compris, mais tu es déjà dans le car"]] },
+  { t:"L'inconnu de l'accueil",
+    q:"Un bénéficiaire arrive à l'accueil, un peu perdu : il ne sait pas trop ce qu'il vient demander.",
+    o:[["perceval","Tu lui tends un formulaire, on verra bien si c'est le bon"],
+       ["columbo","Tu l'écoutes, puis tu poses la petite question qui éclaire tout"],
+       ["morgane","Tu devines sa vraie demande avant qu'il ne la formule"],
+       ["buffy","Tu appelles la collègue qui connaît le sujet par cœur"],
+       ["daphne","Tu lui proposes un rendez-vous, avec la liste des documents à apporter"]] },
+  { t:"Le mode d'emploi maudit",
+    q:"Un nouvel outil arrive dans ton service, avec un mode d'emploi de 40 pages.",
+    o:[["daphne","Tu bloques une heure dans ton agenda pour t'y mettre sérieusement"],
+       ["perceval","Tu cliques partout : tu comprendras en route"],
+       ["buffy","Tu proposes de le découvrir à plusieurs, c'est plus rapide"],
+       ["columbo","Tu demandes à celui qui l'a testé : « Concrètement, ça change quoi ? »"],
+       ["morgane","Tu trouves un raccourci qui n'est même pas dans le mode d'emploi"]] },
+  { t:"Lundi, 8 h 47",
+    q:"Lundi matin de janvier : 47 mails non lus et trois dossiers à relancer.",
+    o:[["morgane","Tu remarques que la moitié des mails parlent du même problème"],
+       ["daphne","Tu tries : urgent, important, et le reste attendra"],
+       ["perceval","Tu ouvres le premier mail, et advienne que pourra"],
+       ["columbo","Tu appelles d'abord la personne qui attend depuis le plus longtemps"],
+       ["buffy","Tu fais le point avec l'équipe : qui peut prendre quoi ?"]] },
+  { t:"La collègue est en congés",
+    q:"Une collègue est en congés et un de ses dossiers devient urgent.",
+    o:[["columbo","Tu retrouves ses notes et tu poses les bonnes questions à ceux qui savent"],
+       ["buffy","On se répartit le travail : personne ne reste seul avec le problème"],
+       ["daphne","Tu vérifies la vraie échéance, puis tu planifies"],
+       ["perceval","Tu te lances, tu verras bien en ouvrant le dossier"],
+       ["morgane","Tu repères un détail que tout le monde avait raté"]] },
+  { t:"La fève ou la vie",
+    q:"Dernier épisode, le plus important : la galette des rois du service. Qui s'en occupe ?",
+    o:[["daphne","Toi : liste, horaire, et même une couronne de secours"],
+       ["morgane","Toi aussi, mais ta galette maison bat celle du boulanger"],
+       ["columbo","Tu demandes discrètement qui ne mange pas de frangipane"],
+       ["buffy","Tout le monde apporte quelque chose, c'est plus sympa"],
+       ["perceval","Toi, mais tu as oublié la fève (et le couteau)"]] }
+];
+const QUIPS = ["Noté.", "Intéressant…", "Le scénariste prend des notes.", "Rebondissement !", "On garde la prise.", "Coupez ! C'est dans la boîte."];
+let i = 0, answers = [];
+const $ = id => document.getElementById(id);
+function show(id){ ["intro","quiz","result"].forEach(s => { const el=$(s); el.hidden = s!==id; if(s===id){ el.classList.remove("screen"); void el.offsetWidth; el.classList.add("screen"); } }); window.scrollTo({top:0}); }
+function render(){
+  const cur = Q[i];
+  $("ep").textContent = `Épisode ${i+1} / ${Q.length}`;
+  $("dots").innerHTML = Q.map((_,k)=>`<b class="${k<=i?'on':''}"></b>`).join("");
+  $("eptitle").textContent = `« ${cur.t} »`;
+  $("q").textContent = cur.q;
+  $("back").style.visibility = i ? "visible" : "hidden";
+  $("toast").classList.remove("show");
+  const box = $("opts"); box.innerHTML = "";
+  cur.o.forEach(([k,label]) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="e" aria-hidden="true">${P[k].e}</span><span></span>`;
+    b.lastChild.textContent = label;
+    b.onclick = () => pick(b, k);
+    box.appendChild(b);
+  });
+  const sec = $("quiz"); sec.classList.remove("screen"); void sec.offsetWidth; sec.classList.add("screen");
+}
+let busy = false;
+function pick(btn, k){
+  if (busy) return; busy = true;
+  btn.classList.add("picked");
+  answers[i] = k;
+  const t = $("toast"); t.textContent = i === Q.length-1 ? "Coupez ! C'est dans la boîte." : QUIPS[i % (QUIPS.length-1)]; t.classList.add("show");
+  setTimeout(() => { busy = false; i++; i < Q.length ? render() : result(); }, 650);
+}
+function result(){
+  const score = {}; Object.keys(P).forEach(k => score[k]=0); answers.forEach(k => score[k]++);
+  const order = Object.keys(P).sort((a,b) => score[b]-score[a]);
+  const top = order[0], p = P[top];
+  $("head").style.background = p.c;
+  $("rEmoji").textContent = p.e;
+  $("rName").textContent = `Tu es ${p.name} !`;
+  $("rTag").textContent = p.tag;
+  $("rText").textContent = p.text;
+  $("rTip").textContent = p.tip.charAt(0).toUpperCase() + p.tip.slice(1);
+  $("bars").innerHTML = order.map(k => `<div class="row"><span aria-hidden="true">${P[k].e}</span><div class="track" title="${P[k].name}"><i data-w="${Math.round(score[k]/Q.length*100)}" style="background:${P[k].bar}"></i></div><span class="pct">${Math.round(score[k]/Q.length*100)} %</span></div>`).join("");
+  const s2 = order[1], tw = $("rTwin");
+  if (score[s2] === score[top]) { tw.hidden=false; tw.textContent = `Égalité parfaite avec ${P[s2].e} ${P[s2].name} : double talent, double casting !`; }
+  else if (score[s2] > 0) { tw.hidden=false; tw.textContent = `Ton second rôle : ${P[s2].e} ${P[s2].name}.`; }
+  else tw.hidden = true;
+  show("result");
+  setTimeout(() => document.querySelectorAll("#bars i").forEach(el => el.style.width = el.dataset.w + "%"), 250);
+  confetti();
+}
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("confetti"); box.innerHTML = "";
+  const cols = ["#FFD166","#FF5E7A","#4FE3C1","#9B8CFF","#FF9F6E"];
+  for (let k=0;k<70;k++){ const c=document.createElement("i");
+    c.style.left = Math.random()*100+"vw"; c.style.background = cols[k%cols.length];
+    c.style.animationDuration = (1.8+Math.random()*1.8)+"s"; c.style.animationDelay = (Math.random()*.6)+"s";
+    box.appendChild(c); }
+  setTimeout(() => box.innerHTML = "", 4500);
+}
+$("start").onclick = () => { i=0; answers=[]; show("quiz"); render(); };
+$("again").onclick = () => { i=0; answers=[]; show("quiz"); render(); };
+$("back").onclick = () => { if (i>0 && !busy) { i--; render(); } };
+</script>
+</body>
+</html>
